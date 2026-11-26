@@ -1,10 +1,10 @@
-import { fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { FormProvider, useForm } from "react-hook-form";
 import { expect, test, vi } from "vitest";
+import { render, renderHook } from "vitest-browser-react";
 import CheckoutBillingForm from "~/components/checkout-billing-form";
 import type { OrderForm } from "~/lib/validation-schemas";
 
-test("should throw error if shipping option was not selected", () => {
+test("should throw error if shipping option was not selected", async () => {
   const consoleErrorMock = vi
     .spyOn(console, "error")
     // biome-ignore lint/suspicious/noEmptyBlockStatements: overrides console error to suppress expected errors during the test
@@ -12,15 +12,15 @@ test("should throw error if shipping option was not selected", () => {
 
   const {
     result: { current: methods },
-  } = renderHook(() => useForm<OrderForm>());
+  } = await renderHook(() => useForm<OrderForm>());
 
-  expect(() => {
+  await expect(
     render(
       <FormProvider {...methods}>
         <CheckoutBillingForm />
       </FormProvider>,
-    );
-  }).toThrowError("Érvénytelen szállitási mód");
+    ),
+  ).rejects.toThrowError("Érvénytelen szállitási mód");
 
   consoleErrorMock.mockRestore();
 });
@@ -28,7 +28,7 @@ test("should throw error if shipping option was not selected", () => {
 test('should render isSameAdressAsShipping checkbox connected to the form if "Postai szállítás" was selected ', async () => {
   const {
     result: { current: methods },
-  } = renderHook(() =>
+  } = await renderHook(() =>
     useForm<OrderForm>({
       defaultValues: {
         shippingOption: "Post",
@@ -37,7 +37,7 @@ test('should render isSameAdressAsShipping checkbox connected to the form if "Po
     }),
   );
 
-  render(
+  const screen = await render(
     <FormProvider {...methods}>
       <CheckoutBillingForm />
     </FormProvider>,
@@ -47,22 +47,21 @@ test('should render isSameAdressAsShipping checkbox connected to the form if "Po
     "A számlázási adataim megegyeznek a szállítási címemmel",
   );
 
-  expect(isSameAdressAsShippingCheckbox).toBeDefined();
+  await expect.element(isSameAdressAsShippingCheckbox).toBeInTheDocument();
 
   expect(methods.getValues("isSameAdressAsShipping")).toBe(true);
 
-  fireEvent.click(isSameAdressAsShippingCheckbox);
-  await screen.findByLabelText(
-    "A számlázási adataim megegyeznek a szállítási címemmel",
-  );
+  await isSameAdressAsShippingCheckbox.click();
 
-  expect(methods.getValues("isSameAdressAsShipping")).toBe(false);
+  await expect
+    .poll(() => methods.getValues("isSameAdressAsShipping"))
+    .toBe(false);
 });
 
-test("should  rendered billing information inputs", () => {
+test("should  rendered billing information inputs", async () => {
   const {
     result: { current: methods },
-  } = renderHook(() =>
+  } = await renderHook(() =>
     useForm<OrderForm>({
       defaultValues: {
         shippingOption: "PersonalPickup",
@@ -70,11 +69,11 @@ test("should  rendered billing information inputs", () => {
     }),
   );
 
-  render(
+  const screen = await render(
     <FormProvider {...methods}>
       <CheckoutBillingForm />
     </FormProvider>,
   );
 
-  expect(screen.getAllByRole("textbox")).toHaveLength(4);
+  expect(screen.getByRole("textbox").all()).toHaveLength(4);
 });

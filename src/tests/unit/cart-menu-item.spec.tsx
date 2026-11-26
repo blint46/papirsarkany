@@ -1,13 +1,13 @@
-import { render, renderHook, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
+import { render, renderHook } from "vitest-browser-react";
 
 import CartMenuItem from "~/components/cart-menu-item";
 import useCart from "~/hooks/use-cart";
 import { kiteMock } from "~/mocks/product.mock";
 import { useCartStore } from "~/store/use-cart-store";
 
-test("should render with correct numberof of total cart items", () => {
-  renderHook(() =>
+test("should render with correct numberof of total cart items", async () => {
+  await renderHook(() =>
     useCartStore.setState({
       cart: [
         {
@@ -18,17 +18,17 @@ test("should render with correct numberof of total cart items", () => {
     }),
   );
 
-  renderHook(() => useCart());
+  await renderHook(() => useCart());
 
-  render(<CartMenuItem />);
+  const screen = await render(<CartMenuItem />);
 
-  expect(screen.getByTestId("cart-menu-item-total-count").textContent).toBe(
-    "2",
-  );
+  await expect
+    .element(screen.getByTestId("cart-menu-item-total-count"))
+    .toHaveTextContent("2");
 });
 
-test("should rendered as a link to the cart page", () => {
-  renderHook(() =>
+test("should rendered as a link to the cart page", async () => {
+  await renderHook(() =>
     useCartStore.setState({
       cart: [
         {
@@ -39,7 +39,9 @@ test("should rendered as a link to the cart page", () => {
     }),
   );
 
-  render(<CartMenuItem />);
+  const screen = await render(<CartMenuItem />);
 
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/kosar");
+  await expect
+    .element(screen.getByRole("link"))
+    .toHaveAttribute("href", "/kosar");
 });

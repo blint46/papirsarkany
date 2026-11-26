@@ -1,5 +1,5 @@
-import { render } from "@testing-library/react";
 import { afterAll, beforeEach, expect, test, vi } from "vitest";
+import { render } from "vitest-browser-react";
 import Navigation from "~/components/navigation";
 import { viMockMatchMedia } from "~/mocks/match-media.mock";
 
@@ -18,22 +18,22 @@ afterAll(() => {
   vi.clearAllMocks();
 });
 
-test("should render desktop navigation on screens larger then md breakpoint", () => {
+test("should render desktop navigation on screens larger then md breakpoint", async () => {
   viMockMatchMedia({
     media: mediaQueries.desktop,
     matches: true,
   });
-  const { container } = render(<Navigation />);
+  const { container } = await render(<Navigation />);
 
   expect(container).toMatchSnapshot();
 });
 
-test("should render mobile navigation on screens smaller then md breakpoint", () => {
+test("should render mobile navigation on screens smaller then md breakpoint", async () => {
   viMockMatchMedia({
     media: mediaQueries.desktop,
     matches: false,
   });
 
-  const { container } = render(<Navigation />);
+  const { container } = await render(<Navigation />);
   expect(container).toMatchSnapshot();
 });

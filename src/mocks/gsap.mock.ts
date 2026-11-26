@@ -1,10 +1,12 @@
 import { vi } from "vitest";
 
 vi.mock("gsap", () => {
+  const tween = vi.fn(() => ({ kill: vi.fn() }));
+
   return {
     default: {
-      to: vi.fn(() => ({ kill: vi.fn() })),
-      from: vi.fn(() => ({ kill: vi.fn() })),
+      to: tween,
+      from: tween,
       timeline: vi.fn(() => ({
         to: vi.fn(),
         from: vi.fn(),
@@ -35,5 +37,5 @@ vi.mock("gsap/all", () => {
 });
 
 vi.mock("@gsap/react", () => ({
-  useGSAP: vi.fn(() => ({ gsap: require("gsap").default })),
+  useGSAP: vi.fn(),
 }));

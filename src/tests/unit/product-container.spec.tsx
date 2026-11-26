@@ -1,10 +1,10 @@
-import { render } from "@testing-library/react";
 import { expect, test } from "vitest";
+import { render } from "vitest-browser-react";
 
 import ProductContainer from "~/components/product-container";
 
-test("should render in product layout", () => {
-  const { container } = render(
+test("should render in product layout", async () => {
+  const { container } = await render(
     <ProductContainer>
       <div>1</div>
       <div>2</div>
