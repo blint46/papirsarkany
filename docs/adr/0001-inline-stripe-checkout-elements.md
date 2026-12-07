@@ -1,0 +1,5 @@
+# Inline Stripe Checkout Elements with order-first fulfilment
+
+Status: accepted
+
+We keep the existing multi-step `/penztar` form and add online card as a payment method instead of replacing checkout with a Stripe-hosted page. The summary step creates the `Order` first, then a Checkout Session in `ui_mode: 'elements'`; the final step mounts Stripe's Payment Element, and a signed webhook marks the order paid and triggers invoicing and fulfilment. We chose this over hosted Checkout because the shop already collects addresses, shipping preferences and a Foxpost locker selection in its own forms, and over a standalone PaymentIntent because Checkout Sessions keep the session id as a single idempotency key. Consequences: HUF amounts are sent to Stripe in minor units (forints × 100), Stripe Tax and Stripe `tax_id_collection` are deliberately off (adószám comes from our form), and the webhook event table was traded away for a unique `stripeSessionId` on `Order` — so raw events cannot be replayed from storage, but duplicate deliveries cannot double-issue an invoice.
