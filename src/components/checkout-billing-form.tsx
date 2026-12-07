@@ -14,6 +14,7 @@ const CheckoutBillingForm: FC = () => {
     register,
     formState: { errors },
     getValues,
+    watch,
     setValue,
     trigger,
   } = useFormContext<OrderForm>();
@@ -203,6 +204,51 @@ const CheckoutBillingForm: FC = () => {
             </div>
           </fieldset>
         </>
+      )}
+
+      <fieldset className="d-fieldset pt-4">
+        <label className="d-label cursor-pointer justify-start gap-x-2">
+          <input
+            {...register("isCompany")}
+            type="checkbox"
+            className="d-checkbox checked:d-checkbox-primary"
+          />
+          <span className="d-label-text">Céges vásárlás</span>
+        </label>
+      </fieldset>
+
+      {watch("isCompany") && (
+        <fieldset className="d-fieldset space-y-2">
+          <label className="d-label" htmlFor={`${fieldId}-companyName`}>
+            <span className="d-label-text text-lg">Cég neve</span>
+          </label>
+          <input
+            id={`${fieldId}-companyName`}
+            type="text"
+            className="d-input w-full"
+            {...register("companyName")}
+          />
+          <div className="d-label">
+            <span className="d-label-text-alt text-error">
+              {errors.companyName?.message}
+            </span>
+          </div>
+          <label className="d-label" htmlFor={`${fieldId}-taxId`}>
+            <span className="d-label-text text-lg">Adószám</span>
+          </label>
+          <input
+            id={`${fieldId}-taxId`}
+            type="text"
+            placeholder="12345678-1-23"
+            className="d-input w-full"
+            {...register("taxId")}
+          />
+          <div className="d-label">
+            <span className="d-label-text-alt text-error">
+              {errors.taxId?.message}
+            </span>
+          </div>
+        </fieldset>
       )}
 
       <div className="flex flex-col-reverse gap-4 sm:flex-row sm:justify-between">
