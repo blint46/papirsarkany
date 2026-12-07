@@ -1,16 +1,27 @@
 import { isDevEnv } from "./helpers";
 
 export const CSP_POLICIES = {
-  SCRIPTS_SRC: ["https://cdn.priv.center", "https://va.vercel-scripts.com"],
+  SCRIPTS_SRC: [
+    "https://cdn.priv.center",
+    "https://va.vercel-scripts.com",
+    "https://js.stripe.com",
+  ],
   CONNECT_SRC: [
     "'self'",
     "https://cdn.priv.center",
     "https://api.priv.center",
     "https://va.vercel-scripts.com",
     "https://vitals.vercel-insights.com",
+    "https://api.stripe.com",
   ],
   IMG_SRC: ["'self'", "blob:", "data:", "https://cdn.sanity.io"],
-  FRAME_SRC: ["'self'", "https://cdn.foxpost.hu", "https://www.google.com"],
+  FRAME_SRC: [
+    "'self'",
+    "https://cdn.foxpost.hu",
+    "https://www.google.com",
+    "https://checkout.stripe.com",
+    "https://js.stripe.com",
+  ],
 } as const satisfies Record<string, readonly string[]>;
 
 export const NONCE_PROTECTED_PATHS: readonly string[] = ["/penztar"];

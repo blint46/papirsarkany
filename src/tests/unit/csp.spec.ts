@@ -17,7 +17,7 @@ describe("buildShopPolicy", () => {
     const scriptSrc = policy.match(/script-src ([^;]+)/)?.[1];
 
     expect(scriptSrc).toBe(
-      "'self' 'nonce-abc123' 'strict-dynamic' https://cdn.priv.center https://va.vercel-scripts.com",
+      "'self' 'nonce-abc123' 'strict-dynamic' https://cdn.priv.center https://va.vercel-scripts.com https://js.stripe.com",
     );
     expect(policy).not.toContain("'unsafe-eval'");
   });
