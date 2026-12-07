@@ -113,7 +113,9 @@ const CheckoutSummaryForm: FC = () => {
           onMouseEnter={() => router.prefetch("/sikeres-rendeles")}
         >
           {isSubmitting && <span className="d-loading d-loading-spinner" />}
-          Megrendelem
+          {formValues.paymentOption === "OnlineCard"
+            ? "Tovább a fizetéshez"
+            : "Megrendelem"}
         </button>
       </div>
     </div>

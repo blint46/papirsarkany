@@ -37,6 +37,11 @@ const CheckoutBillingForm: FC = () => {
         billingFee: undefined,
       },
       {
+        paymentMode: "OnlineCard",
+        billingOptionValue: "Online bankkártya (Stripe)",
+        billingFee: undefined,
+      },
+      {
         paymentMode: "Cash",
         billingOptionValue: "Átvételkor készpénzel",
         billingFee: undefined,
@@ -49,6 +54,11 @@ const CheckoutBillingForm: FC = () => {
         billingFee: undefined,
       },
       {
+        paymentMode: "OnlineCard",
+        billingOptionValue: "Online bankkártya (Stripe)",
+        billingFee: undefined,
+      },
+      {
         paymentMode: "Card",
         billingOptionValue: "Átvételkor bankártyával",
         billingFee: undefined,
@@ -58,6 +68,11 @@ const CheckoutBillingForm: FC = () => {
       {
         paymentMode: "Transfer",
         billingOptionValue: "Előreutalással",
+        billingFee: undefined,
+      },
+      {
+        paymentMode: "OnlineCard",
+        billingOptionValue: "Online bankkártya (Stripe)",
         billingFee: undefined,
       },
       {

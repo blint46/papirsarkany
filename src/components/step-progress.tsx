@@ -6,8 +6,12 @@ const STEP_LABELS = ["Szálítás", "Számlázás", "Összegzés"] as const;
 const StepProgress: FC = () => {
   const step = useCheckoutFormStore((state) => state.step);
   const setStep = useCheckoutFormStore((state) => state.setStep);
+  const isOnlineCard = useCheckoutFormStore(
+    (state) => state.formValues.paymentOption === "OnlineCard",
+  );
 
-  const isLastStepReached = step === STEP_LABELS.length - 1;
+  const labels = isOnlineCard ? [...STEP_LABELS, "Fizetés"] : STEP_LABELS;
+  const isLastStepReached = step === labels.length - 1;
 
   const onStepClick = (isPrevious: boolean, stepToSet: number) => {
     if (!isPrevious) {
@@ -19,7 +23,7 @@ const StepProgress: FC = () => {
   return (
     <div className="overflow-x-auto">
       <ul className="d-steps d-step-primary w-full gap-2">
-        {STEP_LABELS.map((stepLabel, idx) => {
+        {labels.map((stepLabel, idx) => {
           const isActive = step >= idx;
           const isPrevious = step > idx;
           return (

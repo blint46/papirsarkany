@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { redirect, useRouter } from "next/navigation";
-import { Children, type FC, type ReactNode } from "react";
+import { Children, type FC, type ReactNode, useEffect } from "react";
 import {
   FormProvider,
   type SubmitErrorHandler,
@@ -31,11 +31,25 @@ const CheckoutFormStepper: FC<CheckoutStepperProps> = ({ children }) => {
   const nextStep = useCheckoutFormStore((state) => state.nextStep);
   const formValues = useCheckoutFormStore((state) => state.formValues);
   const setFormValues = useCheckoutFormStore((state) => state.setFormValues);
+  const setStep = useCheckoutFormStore((state) => state.setStep);
+  const setStripeClientSecret = useCheckoutFormStore(
+    (state) => state.setStripeClientSecret,
+  );
   const resetForm = useCheckoutFormStore((state) => state.resetForm);
 
-  const { sendOrder } = useOrder();
+  const { sendOrder, createCheckout } = useOrder();
 
-  const isLast = step === Children.count(children) - 1;
+  const allSteps = Children.toArray(children);
+  const availableSteps = allSteps.filter(
+    (_child, index) => index !== 3 || formValues.paymentOption === "OnlineCard",
+  );
+  const isLast = step === availableSteps.length - 1;
+
+  useEffect(() => {
+    if (step >= availableSteps.length) {
+      setStep(availableSteps.length - 1);
+    }
+  }, [availableSteps.length, setStep, step]);
 
   const formMethods = useForm<OrderForm>({
     resolver: zodResolver(orderFormSchema[step]),
@@ -60,14 +74,29 @@ const CheckoutFormStepper: FC<CheckoutStepperProps> = ({ children }) => {
 
     setFormValues(data);
 
+    const fullFormData = { ...formValues, ...data, shippingFee, billingFee };
+
     if (!isLast) {
+      if (step === 2 && fullFormData.paymentOption === "OnlineCard") {
+        try {
+          const { clientSecret } = await createCheckout(fullFormData);
+          setStripeClientSecret(clientSecret ?? null);
+          nextStep();
+          window.scrollTo(0, 0);
+        } catch (error) {
+          alert(
+            `${error}\nHiba történt a fizetés előkészítésekor. \nVegye fel a kapcsolatot a mail@papapirsarkany.hu e-mail címen!`,
+          );
+        }
+        return;
+      }
+
       nextStep();
       window.scrollTo(0, 0);
       return;
     }
 
     try {
-      const fullFormData = { ...formValues, ...data, shippingFee, billingFee };
       const res = await sendOrder(fullFormData);
 
       if (!res.ok) {
@@ -138,7 +167,7 @@ const CheckoutFormStepper: FC<CheckoutStepperProps> = ({ children }) => {
           <div className="mx-auto max-w-(--breakpoint-md)">
             <StepProgress />
           </div>
-          {Children.toArray(children)[step]}
+          {availableSteps[step]}
         </form>
       </FormProvider>
     </div>

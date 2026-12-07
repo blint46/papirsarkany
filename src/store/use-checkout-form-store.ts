@@ -9,6 +9,7 @@ type State = {
    */
   formValues: Partial<OrderForm>;
   step: number;
+  stripeClientSecret: string | null;
 };
 
 type Actions = {
@@ -16,6 +17,7 @@ type Actions = {
   nextStep: () => void;
   prevStep: () => void;
   setStep: (step: number) => void;
+  setStripeClientSecret: (clientSecret: string | null) => void;
   resetForm: () => void;
 };
 
@@ -23,7 +25,9 @@ const initialState: State = {
   step: 0,
   formValues: {
     isSameAdressAsShipping: true,
+    isCompany: false,
   },
+  stripeClientSecret: null,
 };
 
 /**
@@ -42,6 +46,9 @@ export const useCheckoutFormStore = create<State & Actions>((set) => ({
   },
   setStep(step) {
     set(() => ({ step }));
+  },
+  setStripeClientSecret(stripeClientSecret) {
+    set(() => ({ stripeClientSecret }));
   },
   resetForm() {
     set(() => ({
