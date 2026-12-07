@@ -5,15 +5,19 @@ import { ZodError } from "zod";
 
 import { formatZodErrors } from "~/lib/formatters";
 import type { InferredProduct } from "~/lib/types";
-import { cartItemValidationSchema } from "~/lib/validation-schemas";
+import {
+  type CartVariant,
+  cartItemValidationSchema,
+} from "~/lib/validation-schemas";
 import { useCartStore } from "~/store/use-cart-store";
 import { useToastStore } from "~/store/use-toast-store";
 
 type AddToCartProps = {
   product: InferredProduct & { price?: number };
+  variant?: CartVariant;
 };
 
-const AddToCartButton: FC<AddToCartProps> = ({ product }) => {
+const AddToCartButton: FC<AddToCartProps> = ({ product, variant }) => {
   const addToCart = useCartStore((state) => state.addToCart);
 
   const toast = useToastStore((state) => state.toast);
@@ -26,6 +30,8 @@ const AddToCartButton: FC<AddToCartProps> = ({ product }) => {
         image: product.image,
         ...cartItemValidationSchema.parse({
           ...product,
+          productType: product._type,
+          variant,
           quantity: 1,
         }),
       };

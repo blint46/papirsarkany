@@ -126,6 +126,11 @@ const RodCard: FC<RodCardProps> = ({ rod }) => {
                 (selectedDiameter.pricePerMeter || Number.NaN) *
                 Math.ceil((selectedLength || Number.NaN) / 100),
             }}
+            variant={{
+              diameterKey: selectedDiameter._key,
+              diameter: selectedDiameter.diameter,
+              lengthCm: selectedLength,
+            }}
           />
         </div>
       </Card>

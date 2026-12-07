@@ -86,6 +86,11 @@ const TwineCard: FC<TwineCardProps> = ({ twine }) => {
                 (selectedDiameter.pricePerMeter || Number.NaN) *
                 Math.ceil(length),
             }}
+            variant={{
+              diameterKey: selectedDiameter._key,
+              diameter: selectedDiameter.diameter,
+              meters: length,
+            }}
           />
         </div>
       </Card>
