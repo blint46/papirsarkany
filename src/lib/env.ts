@@ -20,6 +20,10 @@ export const env = createEnv({
 
     GOOGLE_CLOUD_API_KEY: z.string(),
 
+    STRIPE_SECRET_KEY: z.string(),
+    STRIPE_WEBHOOK_SECRET: z.string(),
+    SZAMLAZZ_AGENT_KEY: z.string(),
+
     CSP_MODE: z.enum(["enforce", "report-only"]).default("report-only"),
 
     // vercel system envs
@@ -32,6 +36,7 @@ export const env = createEnv({
     NEXT_PUBLIC_SANITY_PROJECT_ID: z.string(),
     NEXT_PUBLIC_SANITY_DATASET: z.string(),
     NEXT_PUBLIC_SANITY_API_VERSION: z.string().optional(),
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string(),
   },
   runtimeEnv: {
     SITE_URL: process.env.SITE_URL,
@@ -55,6 +60,15 @@ export const env = createEnv({
     FOXPOST_API_KEY: process.env.FOXPOST_API_KEY || "missing-sandbox-api-key",
 
     GOOGLE_CLOUD_API_KEY: process.env.GOOGLE_CLOUD_API_KEY,
+
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:
+      process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "",
+    STRIPE_SECRET_KEY:
+      process.env.STRIPE_SECRET_KEY || "missing-stripe-secret-key",
+    STRIPE_WEBHOOK_SECRET:
+      process.env.STRIPE_WEBHOOK_SECRET || "missing-stripe-webhook-secret",
+    SZAMLAZZ_AGENT_KEY:
+      process.env.SZAMLAZZ_AGENT_KEY || "missing-szamlazz-agent-key",
 
     CSP_MODE: process.env.CSP_MODE,
     VERCEL_ENV: process.env.VERCEL_ENV,
