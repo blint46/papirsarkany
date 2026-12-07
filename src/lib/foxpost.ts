@@ -66,7 +66,9 @@ export function getFoxpostPackageSize(
   );
 }
 
-export function getTotalPackageInfo(cart: CartItem[]): PackageInfo {
+export function getTotalPackageInfo(
+  cart: Pick<CartItem, "packageInfo" | "quantity">[],
+): PackageInfo {
   return cart.reduce(
     (total, current) => {
       return {

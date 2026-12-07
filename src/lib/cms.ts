@@ -9,6 +9,7 @@ import type {
   GetKiteBySlugQueryResult,
   GetProductByIdQueryResult,
 } from "@sanity/lib/sanity.types";
+import type { CatalogProduct } from "./catalog-pricing";
 import {
   getAllKitesQuery,
   getAllNewsQuery,
@@ -18,6 +19,7 @@ import {
   getContactQuery,
   getKiteBySlugQuery,
   getProductByIdQuery,
+  getProductsByIdsQuery,
 } from "./queries";
 
 export async function getAllKites(): Promise<GetAllKitesQueryResult> {
@@ -55,6 +57,16 @@ export async function getProductById(
   id: string,
 ): Promise<GetProductByIdQueryResult> {
   return await client.fetch(getProductByIdQuery, { id });
+}
+
+export async function getProductsByIds(
+  ids: string[],
+): Promise<CatalogProduct[]> {
+  if (ids.length === 0) {
+    return [];
+  }
+
+  return await client.fetch<CatalogProduct[]>(getProductsByIdsQuery, { ids });
 }
 
 let cachedContact: GetContactQueryResult | null = null;

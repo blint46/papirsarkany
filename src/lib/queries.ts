@@ -28,6 +28,19 @@ export const getProductByIdQuery = defineQuery(
   `*[_type in ['kite','rod', 'reel', 'twine' ] && _id == $id] { _id, _type, slug}[0]`,
 );
 
+export const getProductsByIdsQuery = defineQuery(
+  `*[_type in ['kite', 'rod', 'reel', 'twine'] && _id in $ids] {
+    _id,
+    _type,
+    name,
+    price,
+    pricePerMeter,
+    diameters,
+    packageInfo,
+    slug
+  }`,
+);
+
 export const getContactQuery = defineQuery(
   `*[_type == 'contact']{..., "fullAddress": address.postCode + " " + address.city + " " + address.street + " " + address.streetNo }[0]`,
 );
