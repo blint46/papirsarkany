@@ -18,6 +18,21 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model OrderStatus
+ * 
+ */
+export type OrderStatus = Prisma.OrderStatusModel
+/**
+ * Model ShippingMode
+ * 
+ */
+export type ShippingMode = Prisma.ShippingModeModel
+/**
+ * Model PaymentMode
+ * 
+ */
+export type PaymentMode = Prisma.PaymentModeModel
+/**
  * Model Customer
  * 
  */

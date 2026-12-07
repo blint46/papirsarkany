@@ -51,6 +51,9 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  OrderStatus: 'OrderStatus',
+  ShippingMode: 'ShippingMode',
+  PaymentMode: 'PaymentMode',
   Customer: 'Customer',
   Order: 'Order',
   OrderItem: 'OrderItem'
@@ -70,6 +73,27 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const OrderStatusScalarFieldEnum = {
+  name: 'name'
+} as const
+
+export type OrderStatusScalarFieldEnum = (typeof OrderStatusScalarFieldEnum)[keyof typeof OrderStatusScalarFieldEnum]
+
+
+export const ShippingModeScalarFieldEnum = {
+  name: 'name'
+} as const
+
+export type ShippingModeScalarFieldEnum = (typeof ShippingModeScalarFieldEnum)[keyof typeof ShippingModeScalarFieldEnum]
+
+
+export const PaymentModeScalarFieldEnum = {
+  name: 'name'
+} as const
+
+export type PaymentModeScalarFieldEnum = (typeof PaymentModeScalarFieldEnum)[keyof typeof PaymentModeScalarFieldEnum]
 
 
 export const CustomerScalarFieldEnum = {
@@ -107,7 +131,23 @@ export const OrderScalarFieldEnum = {
   billingAddress: 'billingAddress',
   billingSubaddress: 'billingSubaddress',
   comment: 'comment',
-  createdAt: 'createdAt'
+  foxpostOperatorId: 'foxpostOperatorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isCompany: 'isCompany',
+  companyName: 'companyName',
+  taxId: 'taxId',
+  currency: 'currency',
+  vatRate: 'vatRate',
+  subtotal: 'subtotal',
+  shippingFee: 'shippingFee',
+  billingFee: 'billingFee',
+  totalPrice: 'totalPrice',
+  stripeSessionId: 'stripeSessionId',
+  invoiceNumber: 'invoiceNumber',
+  invoiceAttempts: 'invoiceAttempts',
+  invoiceError: 'invoiceError',
+  fulfilledAt: 'fulfilledAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -117,7 +157,12 @@ export const OrderItemScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
   productId: 'productId',
-  quantity: 'quantity'
+  productName: 'productName',
+  variant: 'variant',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  vatRate: 'vatRate',
+  lineTotal: 'lineTotal'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]

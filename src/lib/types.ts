@@ -8,9 +8,9 @@ import type {
   Twine,
 } from "@sanity/lib/sanity.types";
 import type Link from "next/link";
-import type { PaymentMode, ShippingMode } from "prisma/generated/enums";
 import type { ComponentProps } from "react";
 import type { NavigationMenuItemProps } from "~/components/navigation-menu-item";
+import type { PaymentMode, ShippingMode } from "./order-values";
 import type { CartItem, OrderForm } from "./validation-schemas";
 
 export type WithImageAsset<T> = Omit<T, "image"> & {
@@ -52,7 +52,8 @@ export type ShippingOptionValue =
 export type BillingOptionValue =
   | "Átvételkor készpénzel"
   | "Előreutalással"
-  | "Átvételkor bankártyával";
+  | "Átvételkor bankártyával"
+  | "Online bankkártya (Stripe)";
 
 export type NewOrder = {
   contact: {

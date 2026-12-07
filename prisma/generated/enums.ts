@@ -9,28 +9,7 @@
 * 🟢 You can import this file directly.
 */
 
-export const Status = {
-  Pending: 'Pending',
-  Canceled: 'Canceled',
-  Fullfilled: 'Fullfilled'
-} as const
-
-export type Status = (typeof Status)[keyof typeof Status]
 
 
-export const ShippingMode = {
-  PersonalPickup: 'PersonalPickup',
-  Post: 'Post',
-  Foxpost: 'Foxpost'
-} as const
-
-export type ShippingMode = (typeof ShippingMode)[keyof typeof ShippingMode]
-
-
-export const PaymentMode = {
-  Cash: 'Cash',
-  Card: 'Card',
-  Transfer: 'Transfer'
-} as const
-
-export type PaymentMode = (typeof PaymentMode)[keyof typeof PaymentMode]
+// This file is empty because there are no enums in the schema.
+export {}

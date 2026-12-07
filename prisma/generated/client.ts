@@ -31,8 +31,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Customers
- * const customers = await prisma.customer.findMany()
+ * // Fetch zero or more OrderStatuses
+ * const orderStatuses = await prisma.orderStatus.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -41,6 +41,21 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model OrderStatus
+ * 
+ */
+export type OrderStatus = Prisma.OrderStatusModel
+/**
+ * Model ShippingMode
+ * 
+ */
+export type ShippingMode = Prisma.ShippingModeModel
+/**
+ * Model PaymentMode
+ * 
+ */
+export type PaymentMode = Prisma.PaymentModeModel
 /**
  * Model Customer
  * 

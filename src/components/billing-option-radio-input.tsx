@@ -1,7 +1,7 @@
-import type { PaymentMode } from "prisma/generated/enums";
 import type { FC } from "react";
 import { useFormContext } from "react-hook-form";
 import { currencyFormatter } from "~/lib/formatters";
+import type { PaymentMode } from "~/lib/order-values";
 import type { BillingFee, BillingOptionValue } from "~/lib/types";
 import type { OrderForm } from "~/lib/validation-schemas";
 import { useCartStore } from "~/store/use-cart-store";

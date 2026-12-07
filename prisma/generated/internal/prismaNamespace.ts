@@ -384,6 +384,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  OrderStatus: 'OrderStatus',
+  ShippingMode: 'ShippingMode',
+  PaymentMode: 'PaymentMode',
   Customer: 'Customer',
   Order: 'Order',
   OrderItem: 'OrderItem'
@@ -402,10 +405,232 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "customer" | "order" | "orderItem"
+    modelProps: "orderStatus" | "shippingMode" | "paymentMode" | "customer" | "order" | "orderItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    OrderStatus: {
+      payload: Prisma.$OrderStatusPayload<ExtArgs>
+      fields: Prisma.OrderStatusFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrderStatusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrderStatusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>
+        }
+        findFirst: {
+          args: Prisma.OrderStatusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrderStatusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>
+        }
+        findMany: {
+          args: Prisma.OrderStatusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>[]
+        }
+        create: {
+          args: Prisma.OrderStatusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>
+        }
+        createMany: {
+          args: Prisma.OrderStatusCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrderStatusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>[]
+        }
+        delete: {
+          args: Prisma.OrderStatusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>
+        }
+        update: {
+          args: Prisma.OrderStatusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrderStatusDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrderStatusUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrderStatusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrderStatusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrderStatusPayload>
+        }
+        aggregate: {
+          args: Prisma.OrderStatusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrderStatus>
+        }
+        groupBy: {
+          args: Prisma.OrderStatusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrderStatusGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrderStatusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrderStatusCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShippingMode: {
+      payload: Prisma.$ShippingModePayload<ExtArgs>
+      fields: Prisma.ShippingModeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShippingModeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShippingModeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>
+        }
+        findFirst: {
+          args: Prisma.ShippingModeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShippingModeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>
+        }
+        findMany: {
+          args: Prisma.ShippingModeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>[]
+        }
+        create: {
+          args: Prisma.ShippingModeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>
+        }
+        createMany: {
+          args: Prisma.ShippingModeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShippingModeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>[]
+        }
+        delete: {
+          args: Prisma.ShippingModeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>
+        }
+        update: {
+          args: Prisma.ShippingModeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>
+        }
+        deleteMany: {
+          args: Prisma.ShippingModeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShippingModeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShippingModeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>[]
+        }
+        upsert: {
+          args: Prisma.ShippingModeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShippingModePayload>
+        }
+        aggregate: {
+          args: Prisma.ShippingModeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShippingMode>
+        }
+        groupBy: {
+          args: Prisma.ShippingModeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShippingModeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShippingModeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShippingModeCountAggregateOutputType> | number
+        }
+      }
+    }
+    PaymentMode: {
+      payload: Prisma.$PaymentModePayload<ExtArgs>
+      fields: Prisma.PaymentModeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaymentModeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaymentModeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>
+        }
+        findFirst: {
+          args: Prisma.PaymentModeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaymentModeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>
+        }
+        findMany: {
+          args: Prisma.PaymentModeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>[]
+        }
+        create: {
+          args: Prisma.PaymentModeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>
+        }
+        createMany: {
+          args: Prisma.PaymentModeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaymentModeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>[]
+        }
+        delete: {
+          args: Prisma.PaymentModeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>
+        }
+        update: {
+          args: Prisma.PaymentModeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>
+        }
+        deleteMany: {
+          args: Prisma.PaymentModeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaymentModeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaymentModeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>[]
+        }
+        upsert: {
+          args: Prisma.PaymentModeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentModePayload>
+        }
+        aggregate: {
+          args: Prisma.PaymentModeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaymentMode>
+        }
+        groupBy: {
+          args: Prisma.PaymentModeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentModeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaymentModeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentModeCountAggregateOutputType> | number
+        }
+      }
+    }
     Customer: {
       payload: Prisma.$CustomerPayload<ExtArgs>
       fields: Prisma.CustomerFieldRefs
@@ -667,6 +892,27 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const OrderStatusScalarFieldEnum = {
+  name: 'name'
+} as const
+
+export type OrderStatusScalarFieldEnum = (typeof OrderStatusScalarFieldEnum)[keyof typeof OrderStatusScalarFieldEnum]
+
+
+export const ShippingModeScalarFieldEnum = {
+  name: 'name'
+} as const
+
+export type ShippingModeScalarFieldEnum = (typeof ShippingModeScalarFieldEnum)[keyof typeof ShippingModeScalarFieldEnum]
+
+
+export const PaymentModeScalarFieldEnum = {
+  name: 'name'
+} as const
+
+export type PaymentModeScalarFieldEnum = (typeof PaymentModeScalarFieldEnum)[keyof typeof PaymentModeScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -702,7 +948,23 @@ export const OrderScalarFieldEnum = {
   billingAddress: 'billingAddress',
   billingSubaddress: 'billingSubaddress',
   comment: 'comment',
-  createdAt: 'createdAt'
+  foxpostOperatorId: 'foxpostOperatorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isCompany: 'isCompany',
+  companyName: 'companyName',
+  taxId: 'taxId',
+  currency: 'currency',
+  vatRate: 'vatRate',
+  subtotal: 'subtotal',
+  shippingFee: 'shippingFee',
+  billingFee: 'billingFee',
+  totalPrice: 'totalPrice',
+  stripeSessionId: 'stripeSessionId',
+  invoiceNumber: 'invoiceNumber',
+  invoiceAttempts: 'invoiceAttempts',
+  invoiceError: 'invoiceError',
+  fulfilledAt: 'fulfilledAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -712,7 +974,12 @@ export const OrderItemScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
   productId: 'productId',
-  quantity: 'quantity'
+  productName: 'productName',
+  variant: 'variant',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  vatRate: 'vatRate',
+  lineTotal: 'lineTotal'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
@@ -749,20 +1016,6 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
@@ -773,6 +1026,20 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -791,44 +1058,9 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'Status'
+ * Reference to a field of type 'Boolean'
  */
-export type EnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Status'>
-    
-
-
-/**
- * Reference to a field of type 'Status[]'
- */
-export type ListEnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Status[]'>
-    
-
-
-/**
- * Reference to a field of type 'ShippingMode'
- */
-export type EnumShippingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShippingMode'>
-    
-
-
-/**
- * Reference to a field of type 'ShippingMode[]'
- */
-export type ListEnumShippingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShippingMode[]'>
-    
-
-
-/**
- * Reference to a field of type 'PaymentMode'
- */
-export type EnumPaymentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMode'>
-    
-
-
-/**
- * Reference to a field of type 'PaymentMode[]'
- */
-export type ListEnumPaymentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMode[]'>
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -955,6 +1187,9 @@ export type PrismaClientOptions = ({
   queryPlanCacheMaxSize?: number
 }
 export type GlobalOmitConfig = {
+  orderStatus?: Prisma.OrderStatusOmit
+  shippingMode?: Prisma.ShippingModeOmit
+  paymentMode?: Prisma.PaymentModeOmit
   customer?: Prisma.CustomerOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit

@@ -1,9 +1,9 @@
 import Image, { type ImageProps } from "next/image";
-import type { ShippingMode } from "prisma/generated/enums";
 import type { FC, MouseEventHandler, ReactNode } from "react";
 import { useFormContext } from "react-hook-form";
 
 import { formatShippingFee } from "~/lib/formatters";
+import type { ShippingMode } from "~/lib/order-values";
 import type { ShippingFee, ShippingOptionValue } from "~/lib/types";
 import type { OrderForm } from "~/lib/validation-schemas";
 import { useCartStore } from "~/store/use-cart-store";

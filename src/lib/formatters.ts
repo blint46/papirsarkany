@@ -1,6 +1,6 @@
 import type { MaskOptions } from "@react-input/mask";
-import type { PaymentMode, ShippingMode } from "prisma/generated/enums";
 import type { ZodError } from "zod";
+import type { PaymentMode, ShippingMode } from "./order-values";
 import type {
   BillingOptionValue,
   ProductTypes,
@@ -65,6 +65,7 @@ export const paymentOptionValueMap: Record<PaymentMode, BillingOptionValue> = {
   Transfer: "Előreutalással",
   Card: "Átvételkor bankártyával",
   Cash: "Átvételkor készpénzel",
+  OnlineCard: "Online bankkártya (Stripe)",
 };
 
 export const maskOptions: MaskOptions = {

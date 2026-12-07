@@ -29,47 +29,91 @@ export type AggregateOrder = {
 export type OrderAvgAggregateOutputType = {
   id: number | null
   customerId: number | null
+  vatRate: number | null
+  subtotal: number | null
+  shippingFee: number | null
+  billingFee: number | null
+  totalPrice: number | null
+  invoiceAttempts: number | null
 }
 
 export type OrderSumAggregateOutputType = {
   id: number | null
   customerId: number | null
+  vatRate: number | null
+  subtotal: number | null
+  shippingFee: number | null
+  billingFee: number | null
+  totalPrice: number | null
+  invoiceAttempts: number | null
 }
 
 export type OrderMinAggregateOutputType = {
   id: number | null
   customerId: number | null
-  status: $Enums.Status | null
-  shippingMode: $Enums.ShippingMode | null
+  status: string | null
+  shippingMode: string | null
   shippingPostcode: string | null
   shippingCity: string | null
   shippingAddress: string | null
   shippingSubaddress: string | null
-  paymentMode: $Enums.PaymentMode | null
+  paymentMode: string | null
   billingPostcode: string | null
   billingCity: string | null
   billingAddress: string | null
   billingSubaddress: string | null
   comment: string | null
+  foxpostOperatorId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
+  isCompany: boolean | null
+  companyName: string | null
+  taxId: string | null
+  currency: string | null
+  vatRate: number | null
+  subtotal: number | null
+  shippingFee: number | null
+  billingFee: number | null
+  totalPrice: number | null
+  stripeSessionId: string | null
+  invoiceNumber: string | null
+  invoiceAttempts: number | null
+  invoiceError: string | null
+  fulfilledAt: Date | null
 }
 
 export type OrderMaxAggregateOutputType = {
   id: number | null
   customerId: number | null
-  status: $Enums.Status | null
-  shippingMode: $Enums.ShippingMode | null
+  status: string | null
+  shippingMode: string | null
   shippingPostcode: string | null
   shippingCity: string | null
   shippingAddress: string | null
   shippingSubaddress: string | null
-  paymentMode: $Enums.PaymentMode | null
+  paymentMode: string | null
   billingPostcode: string | null
   billingCity: string | null
   billingAddress: string | null
   billingSubaddress: string | null
   comment: string | null
+  foxpostOperatorId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
+  isCompany: boolean | null
+  companyName: string | null
+  taxId: string | null
+  currency: string | null
+  vatRate: number | null
+  subtotal: number | null
+  shippingFee: number | null
+  billingFee: number | null
+  totalPrice: number | null
+  stripeSessionId: string | null
+  invoiceNumber: string | null
+  invoiceAttempts: number | null
+  invoiceError: string | null
+  fulfilledAt: Date | null
 }
 
 export type OrderCountAggregateOutputType = {
@@ -87,7 +131,23 @@ export type OrderCountAggregateOutputType = {
   billingAddress: number
   billingSubaddress: number
   comment: number
+  foxpostOperatorId: number
   createdAt: number
+  updatedAt: number
+  isCompany: number
+  companyName: number
+  taxId: number
+  currency: number
+  vatRate: number
+  subtotal: number
+  shippingFee: number
+  billingFee: number
+  totalPrice: number
+  stripeSessionId: number
+  invoiceNumber: number
+  invoiceAttempts: number
+  invoiceError: number
+  fulfilledAt: number
   _all: number
 }
 
@@ -95,11 +155,23 @@ export type OrderCountAggregateOutputType = {
 export type OrderAvgAggregateInputType = {
   id?: true
   customerId?: true
+  vatRate?: true
+  subtotal?: true
+  shippingFee?: true
+  billingFee?: true
+  totalPrice?: true
+  invoiceAttempts?: true
 }
 
 export type OrderSumAggregateInputType = {
   id?: true
   customerId?: true
+  vatRate?: true
+  subtotal?: true
+  shippingFee?: true
+  billingFee?: true
+  totalPrice?: true
+  invoiceAttempts?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -117,7 +189,23 @@ export type OrderMinAggregateInputType = {
   billingAddress?: true
   billingSubaddress?: true
   comment?: true
+  foxpostOperatorId?: true
   createdAt?: true
+  updatedAt?: true
+  isCompany?: true
+  companyName?: true
+  taxId?: true
+  currency?: true
+  vatRate?: true
+  subtotal?: true
+  shippingFee?: true
+  billingFee?: true
+  totalPrice?: true
+  stripeSessionId?: true
+  invoiceNumber?: true
+  invoiceAttempts?: true
+  invoiceError?: true
+  fulfilledAt?: true
 }
 
 export type OrderMaxAggregateInputType = {
@@ -135,7 +223,23 @@ export type OrderMaxAggregateInputType = {
   billingAddress?: true
   billingSubaddress?: true
   comment?: true
+  foxpostOperatorId?: true
   createdAt?: true
+  updatedAt?: true
+  isCompany?: true
+  companyName?: true
+  taxId?: true
+  currency?: true
+  vatRate?: true
+  subtotal?: true
+  shippingFee?: true
+  billingFee?: true
+  totalPrice?: true
+  stripeSessionId?: true
+  invoiceNumber?: true
+  invoiceAttempts?: true
+  invoiceError?: true
+  fulfilledAt?: true
 }
 
 export type OrderCountAggregateInputType = {
@@ -153,7 +257,23 @@ export type OrderCountAggregateInputType = {
   billingAddress?: true
   billingSubaddress?: true
   comment?: true
+  foxpostOperatorId?: true
   createdAt?: true
+  updatedAt?: true
+  isCompany?: true
+  companyName?: true
+  taxId?: true
+  currency?: true
+  vatRate?: true
+  subtotal?: true
+  shippingFee?: true
+  billingFee?: true
+  totalPrice?: true
+  stripeSessionId?: true
+  invoiceNumber?: true
+  invoiceAttempts?: true
+  invoiceError?: true
+  fulfilledAt?: true
   _all?: true
 }
 
@@ -246,19 +366,35 @@ export type OrderGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type OrderGroupByOutputType = {
   id: number
   customerId: number
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+  status: string
+  shippingMode: string
   shippingPostcode: string | null
   shippingCity: string | null
   shippingAddress: string | null
   shippingSubaddress: string | null
-  paymentMode: $Enums.PaymentMode
+  paymentMode: string
   billingPostcode: string | null
   billingCity: string | null
   billingAddress: string | null
   billingSubaddress: string | null
   comment: string | null
+  foxpostOperatorId: string | null
   createdAt: Date
+  updatedAt: Date
+  isCompany: boolean
+  companyName: string | null
+  taxId: string | null
+  currency: string
+  vatRate: number
+  subtotal: number | null
+  shippingFee: number | null
+  billingFee: number | null
+  totalPrice: number | null
+  stripeSessionId: string | null
+  invoiceNumber: string | null
+  invoiceAttempts: number
+  invoiceError: string | null
+  fulfilledAt: Date | null
   _count: OrderCountAggregateOutputType | null
   _avg: OrderAvgAggregateOutputType | null
   _sum: OrderSumAggregateOutputType | null
@@ -287,19 +423,38 @@ export type OrderWhereInput = {
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   id?: Prisma.IntFilter<"Order"> | number
   customerId?: Prisma.IntFilter<"Order"> | number
-  status?: Prisma.EnumStatusFilter<"Order"> | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFilter<"Order"> | $Enums.ShippingMode
+  status?: Prisma.StringFilter<"Order"> | string
+  shippingMode?: Prisma.StringFilter<"Order"> | string
   shippingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
   shippingCity?: Prisma.StringNullableFilter<"Order"> | string | null
   shippingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
   shippingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
-  paymentMode?: Prisma.EnumPaymentModeFilter<"Order"> | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFilter<"Order"> | string
   billingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
   billingCity?: Prisma.StringNullableFilter<"Order"> | string | null
   billingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
   billingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
   comment?: Prisma.StringNullableFilter<"Order"> | string | null
+  foxpostOperatorId?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  isCompany?: Prisma.BoolFilter<"Order"> | boolean
+  companyName?: Prisma.StringNullableFilter<"Order"> | string | null
+  taxId?: Prisma.StringNullableFilter<"Order"> | string | null
+  currency?: Prisma.StringFilter<"Order"> | string
+  vatRate?: Prisma.IntFilter<"Order"> | number
+  subtotal?: Prisma.IntNullableFilter<"Order"> | number | null
+  shippingFee?: Prisma.IntNullableFilter<"Order"> | number | null
+  billingFee?: Prisma.IntNullableFilter<"Order"> | number | null
+  totalPrice?: Prisma.IntNullableFilter<"Order"> | number | null
+  stripeSessionId?: Prisma.StringNullableFilter<"Order"> | string | null
+  invoiceNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  invoiceAttempts?: Prisma.IntFilter<"Order"> | number
+  invoiceError?: Prisma.StringNullableFilter<"Order"> | string | null
+  fulfilledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  statusRef?: Prisma.XOR<Prisma.OrderStatusScalarRelationFilter, Prisma.OrderStatusWhereInput>
+  shippingModeRef?: Prisma.XOR<Prisma.ShippingModeScalarRelationFilter, Prisma.ShippingModeWhereInput>
+  paymentModeRef?: Prisma.XOR<Prisma.PaymentModeScalarRelationFilter, Prisma.PaymentModeWhereInput>
   OrderItems?: Prisma.OrderItemListRelationFilter
   Customers?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
 }
@@ -319,33 +474,71 @@ export type OrderOrderByWithRelationInput = {
   billingAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   billingSubaddress?: Prisma.SortOrderInput | Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
+  foxpostOperatorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isCompany?: Prisma.SortOrder
+  companyName?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxId?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrderInput | Prisma.SortOrder
+  shippingFee?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingFee?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoiceNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
+  invoiceError?: Prisma.SortOrderInput | Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  statusRef?: Prisma.OrderStatusOrderByWithRelationInput
+  shippingModeRef?: Prisma.ShippingModeOrderByWithRelationInput
+  paymentModeRef?: Prisma.PaymentModeOrderByWithRelationInput
   OrderItems?: Prisma.OrderItemOrderByRelationAggregateInput
   Customers?: Prisma.CustomerOrderByWithRelationInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  stripeSessionId?: string
   AND?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   OR?: Prisma.OrderWhereInput[]
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   customerId?: Prisma.IntFilter<"Order"> | number
-  status?: Prisma.EnumStatusFilter<"Order"> | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFilter<"Order"> | $Enums.ShippingMode
+  status?: Prisma.StringFilter<"Order"> | string
+  shippingMode?: Prisma.StringFilter<"Order"> | string
   shippingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
   shippingCity?: Prisma.StringNullableFilter<"Order"> | string | null
   shippingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
   shippingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
-  paymentMode?: Prisma.EnumPaymentModeFilter<"Order"> | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFilter<"Order"> | string
   billingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
   billingCity?: Prisma.StringNullableFilter<"Order"> | string | null
   billingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
   billingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
   comment?: Prisma.StringNullableFilter<"Order"> | string | null
+  foxpostOperatorId?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  isCompany?: Prisma.BoolFilter<"Order"> | boolean
+  companyName?: Prisma.StringNullableFilter<"Order"> | string | null
+  taxId?: Prisma.StringNullableFilter<"Order"> | string | null
+  currency?: Prisma.StringFilter<"Order"> | string
+  vatRate?: Prisma.IntFilter<"Order"> | number
+  subtotal?: Prisma.IntNullableFilter<"Order"> | number | null
+  shippingFee?: Prisma.IntNullableFilter<"Order"> | number | null
+  billingFee?: Prisma.IntNullableFilter<"Order"> | number | null
+  totalPrice?: Prisma.IntNullableFilter<"Order"> | number | null
+  invoiceNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  invoiceAttempts?: Prisma.IntFilter<"Order"> | number
+  invoiceError?: Prisma.StringNullableFilter<"Order"> | string | null
+  fulfilledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  statusRef?: Prisma.XOR<Prisma.OrderStatusScalarRelationFilter, Prisma.OrderStatusWhereInput>
+  shippingModeRef?: Prisma.XOR<Prisma.ShippingModeScalarRelationFilter, Prisma.ShippingModeWhereInput>
+  paymentModeRef?: Prisma.XOR<Prisma.PaymentModeScalarRelationFilter, Prisma.PaymentModeWhereInput>
   OrderItems?: Prisma.OrderItemListRelationFilter
   Customers?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
-}, "id">
+}, "id" | "stripeSessionId">
 
 export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -362,7 +555,23 @@ export type OrderOrderByWithAggregationInput = {
   billingAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   billingSubaddress?: Prisma.SortOrderInput | Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
+  foxpostOperatorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isCompany?: Prisma.SortOrder
+  companyName?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxId?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrderInput | Prisma.SortOrder
+  shippingFee?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingFee?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoiceNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
+  invoiceError?: Prisma.SortOrderInput | Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
   _avg?: Prisma.OrderAvgOrderByAggregateInput
   _max?: Prisma.OrderMaxOrderByAggregateInput
@@ -376,35 +585,67 @@ export type OrderScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OrderScalarWhereWithAggregatesInput | Prisma.OrderScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Order"> | number
   customerId?: Prisma.IntWithAggregatesFilter<"Order"> | number
-  status?: Prisma.EnumStatusWithAggregatesFilter<"Order"> | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeWithAggregatesFilter<"Order"> | $Enums.ShippingMode
+  status?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  shippingMode?: Prisma.StringWithAggregatesFilter<"Order"> | string
   shippingPostcode?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   shippingCity?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   shippingAddress?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   shippingSubaddress?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
-  paymentMode?: Prisma.EnumPaymentModeWithAggregatesFilter<"Order"> | $Enums.PaymentMode
+  paymentMode?: Prisma.StringWithAggregatesFilter<"Order"> | string
   billingPostcode?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   billingCity?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   billingAddress?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   billingSubaddress?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   comment?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  foxpostOperatorId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  isCompany?: Prisma.BoolWithAggregatesFilter<"Order"> | boolean
+  companyName?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  taxId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  currency?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  vatRate?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  subtotal?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  shippingFee?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  billingFee?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  totalPrice?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  stripeSessionId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  invoiceNumber?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  invoiceAttempts?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  invoiceError?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  fulfilledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
 }
 
 export type OrderCreateInput = {
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  statusRef: Prisma.OrderStatusCreateNestedOneWithoutOrdersInput
+  shippingModeRef: Prisma.ShippingModeCreateNestedOneWithoutOrdersInput
+  paymentModeRef: Prisma.PaymentModeCreateNestedOneWithoutOrdersInput
   OrderItems?: Prisma.OrderItemCreateNestedManyWithoutOrdersInput
   Customers: Prisma.CustomerCreateNestedOneWithoutOrdersInput
 }
@@ -412,36 +653,68 @@ export type OrderCreateInput = {
 export type OrderUncheckedCreateInput = {
   id?: number
   customerId: number
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+  status: string
+  shippingMode: string
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
+  paymentMode: string
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
   OrderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrdersInput
 }
 
 export type OrderUpdateInput = {
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  statusRef?: Prisma.OrderStatusUpdateOneRequiredWithoutOrdersNestedInput
+  shippingModeRef?: Prisma.ShippingModeUpdateOneRequiredWithoutOrdersNestedInput
+  paymentModeRef?: Prisma.PaymentModeUpdateOneRequiredWithoutOrdersNestedInput
   OrderItems?: Prisma.OrderItemUpdateManyWithoutOrdersNestedInput
   Customers?: Prisma.CustomerUpdateOneRequiredWithoutOrdersNestedInput
 }
@@ -449,72 +722,133 @@ export type OrderUpdateInput = {
 export type OrderUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   customerId?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OrderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
 export type OrderCreateManyInput = {
   id?: number
   customerId: number
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+  status: string
+  shippingMode: string
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
+  paymentMode: string
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
 }
 
 export type OrderUpdateManyMutationInput = {
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   customerId?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type OrderListRelationFilter = {
@@ -542,12 +876,34 @@ export type OrderCountOrderByAggregateInput = {
   billingAddress?: Prisma.SortOrder
   billingSubaddress?: Prisma.SortOrder
   comment?: Prisma.SortOrder
+  foxpostOperatorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isCompany?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
+  taxId?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  shippingFee?: Prisma.SortOrder
+  billingFee?: Prisma.SortOrder
+  totalPrice?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrder
+  invoiceNumber?: Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
+  invoiceError?: Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrder
 }
 
 export type OrderAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  shippingFee?: Prisma.SortOrder
+  billingFee?: Prisma.SortOrder
+  totalPrice?: Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
@@ -565,7 +921,23 @@ export type OrderMaxOrderByAggregateInput = {
   billingAddress?: Prisma.SortOrder
   billingSubaddress?: Prisma.SortOrder
   comment?: Prisma.SortOrder
+  foxpostOperatorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isCompany?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
+  taxId?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  shippingFee?: Prisma.SortOrder
+  billingFee?: Prisma.SortOrder
+  totalPrice?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrder
+  invoiceNumber?: Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
+  invoiceError?: Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrder
 }
 
 export type OrderMinOrderByAggregateInput = {
@@ -583,17 +955,165 @@ export type OrderMinOrderByAggregateInput = {
   billingAddress?: Prisma.SortOrder
   billingSubaddress?: Prisma.SortOrder
   comment?: Prisma.SortOrder
+  foxpostOperatorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isCompany?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
+  taxId?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  shippingFee?: Prisma.SortOrder
+  billingFee?: Prisma.SortOrder
+  totalPrice?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrder
+  invoiceNumber?: Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
+  invoiceError?: Prisma.SortOrder
+  fulfilledAt?: Prisma.SortOrder
 }
 
 export type OrderSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
+  vatRate?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  shippingFee?: Prisma.SortOrder
+  billingFee?: Prisma.SortOrder
+  totalPrice?: Prisma.SortOrder
+  invoiceAttempts?: Prisma.SortOrder
 }
 
 export type OrderScalarRelationFilter = {
   is?: Prisma.OrderWhereInput
   isNot?: Prisma.OrderWhereInput
+}
+
+export type OrderCreateNestedManyWithoutStatusRefInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStatusRefInput, Prisma.OrderUncheckedCreateWithoutStatusRefInput> | Prisma.OrderCreateWithoutStatusRefInput[] | Prisma.OrderUncheckedCreateWithoutStatusRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStatusRefInput | Prisma.OrderCreateOrConnectWithoutStatusRefInput[]
+  createMany?: Prisma.OrderCreateManyStatusRefInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutStatusRefInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStatusRefInput, Prisma.OrderUncheckedCreateWithoutStatusRefInput> | Prisma.OrderCreateWithoutStatusRefInput[] | Prisma.OrderUncheckedCreateWithoutStatusRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStatusRefInput | Prisma.OrderCreateOrConnectWithoutStatusRefInput[]
+  createMany?: Prisma.OrderCreateManyStatusRefInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutStatusRefNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStatusRefInput, Prisma.OrderUncheckedCreateWithoutStatusRefInput> | Prisma.OrderCreateWithoutStatusRefInput[] | Prisma.OrderUncheckedCreateWithoutStatusRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStatusRefInput | Prisma.OrderCreateOrConnectWithoutStatusRefInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutStatusRefInput | Prisma.OrderUpsertWithWhereUniqueWithoutStatusRefInput[]
+  createMany?: Prisma.OrderCreateManyStatusRefInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutStatusRefInput | Prisma.OrderUpdateWithWhereUniqueWithoutStatusRefInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutStatusRefInput | Prisma.OrderUpdateManyWithWhereWithoutStatusRefInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutStatusRefNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStatusRefInput, Prisma.OrderUncheckedCreateWithoutStatusRefInput> | Prisma.OrderCreateWithoutStatusRefInput[] | Prisma.OrderUncheckedCreateWithoutStatusRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStatusRefInput | Prisma.OrderCreateOrConnectWithoutStatusRefInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutStatusRefInput | Prisma.OrderUpsertWithWhereUniqueWithoutStatusRefInput[]
+  createMany?: Prisma.OrderCreateManyStatusRefInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutStatusRefInput | Prisma.OrderUpdateWithWhereUniqueWithoutStatusRefInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutStatusRefInput | Prisma.OrderUpdateManyWithWhereWithoutStatusRefInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderCreateNestedManyWithoutShippingModeRefInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutShippingModeRefInput, Prisma.OrderUncheckedCreateWithoutShippingModeRefInput> | Prisma.OrderCreateWithoutShippingModeRefInput[] | Prisma.OrderUncheckedCreateWithoutShippingModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutShippingModeRefInput | Prisma.OrderCreateOrConnectWithoutShippingModeRefInput[]
+  createMany?: Prisma.OrderCreateManyShippingModeRefInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutShippingModeRefInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutShippingModeRefInput, Prisma.OrderUncheckedCreateWithoutShippingModeRefInput> | Prisma.OrderCreateWithoutShippingModeRefInput[] | Prisma.OrderUncheckedCreateWithoutShippingModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutShippingModeRefInput | Prisma.OrderCreateOrConnectWithoutShippingModeRefInput[]
+  createMany?: Prisma.OrderCreateManyShippingModeRefInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutShippingModeRefNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutShippingModeRefInput, Prisma.OrderUncheckedCreateWithoutShippingModeRefInput> | Prisma.OrderCreateWithoutShippingModeRefInput[] | Prisma.OrderUncheckedCreateWithoutShippingModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutShippingModeRefInput | Prisma.OrderCreateOrConnectWithoutShippingModeRefInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutShippingModeRefInput | Prisma.OrderUpsertWithWhereUniqueWithoutShippingModeRefInput[]
+  createMany?: Prisma.OrderCreateManyShippingModeRefInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutShippingModeRefInput | Prisma.OrderUpdateWithWhereUniqueWithoutShippingModeRefInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutShippingModeRefInput | Prisma.OrderUpdateManyWithWhereWithoutShippingModeRefInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutShippingModeRefNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutShippingModeRefInput, Prisma.OrderUncheckedCreateWithoutShippingModeRefInput> | Prisma.OrderCreateWithoutShippingModeRefInput[] | Prisma.OrderUncheckedCreateWithoutShippingModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutShippingModeRefInput | Prisma.OrderCreateOrConnectWithoutShippingModeRefInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutShippingModeRefInput | Prisma.OrderUpsertWithWhereUniqueWithoutShippingModeRefInput[]
+  createMany?: Prisma.OrderCreateManyShippingModeRefInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutShippingModeRefInput | Prisma.OrderUpdateWithWhereUniqueWithoutShippingModeRefInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutShippingModeRefInput | Prisma.OrderUpdateManyWithWhereWithoutShippingModeRefInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderCreateNestedManyWithoutPaymentModeRefInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentModeRefInput, Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput> | Prisma.OrderCreateWithoutPaymentModeRefInput[] | Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput | Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput[]
+  createMany?: Prisma.OrderCreateManyPaymentModeRefInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutPaymentModeRefInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentModeRefInput, Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput> | Prisma.OrderCreateWithoutPaymentModeRefInput[] | Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput | Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput[]
+  createMany?: Prisma.OrderCreateManyPaymentModeRefInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutPaymentModeRefNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentModeRefInput, Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput> | Prisma.OrderCreateWithoutPaymentModeRefInput[] | Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput | Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPaymentModeRefInput | Prisma.OrderUpsertWithWhereUniqueWithoutPaymentModeRefInput[]
+  createMany?: Prisma.OrderCreateManyPaymentModeRefInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPaymentModeRefInput | Prisma.OrderUpdateWithWhereUniqueWithoutPaymentModeRefInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPaymentModeRefInput | Prisma.OrderUpdateManyWithWhereWithoutPaymentModeRefInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutPaymentModeRefNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentModeRefInput, Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput> | Prisma.OrderCreateWithoutPaymentModeRefInput[] | Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput | Prisma.OrderCreateOrConnectWithoutPaymentModeRefInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPaymentModeRefInput | Prisma.OrderUpsertWithWhereUniqueWithoutPaymentModeRefInput[]
+  createMany?: Prisma.OrderCreateManyPaymentModeRefInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPaymentModeRefInput | Prisma.OrderUpdateWithWhereUniqueWithoutPaymentModeRefInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPaymentModeRefInput | Prisma.OrderUpdateManyWithWhereWithoutPaymentModeRefInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
 export type OrderCreateNestedManyWithoutCustomersInput = {
@@ -638,16 +1158,20 @@ export type OrderUncheckedUpdateManyWithoutCustomersNestedInput = {
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
-export type EnumStatusFieldUpdateOperationsInput = {
-  set?: $Enums.Status
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
-export type EnumShippingModeFieldUpdateOperationsInput = {
-  set?: $Enums.ShippingMode
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
-export type EnumPaymentModeFieldUpdateOperationsInput = {
-  set?: $Enums.PaymentMode
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type OrderCreateNestedOneWithoutOrderItemsInput = {
@@ -664,38 +1188,386 @@ export type OrderUpdateOneRequiredWithoutOrderItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.OrderUpdateWithoutOrderItemsInput>, Prisma.OrderUncheckedUpdateWithoutOrderItemsInput>
 }
 
-export type OrderCreateWithoutCustomersInput = {
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+export type OrderCreateWithoutStatusRefInput = {
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  shippingModeRef: Prisma.ShippingModeCreateNestedOneWithoutOrdersInput
+  paymentModeRef: Prisma.PaymentModeCreateNestedOneWithoutOrdersInput
+  OrderItems?: Prisma.OrderItemCreateNestedManyWithoutOrdersInput
+  Customers: Prisma.CustomerCreateNestedOneWithoutOrdersInput
+}
+
+export type OrderUncheckedCreateWithoutStatusRefInput = {
+  id?: number
+  customerId: number
+  shippingMode: string
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  paymentMode: string
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  OrderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrdersInput
+}
+
+export type OrderCreateOrConnectWithoutStatusRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStatusRefInput, Prisma.OrderUncheckedCreateWithoutStatusRefInput>
+}
+
+export type OrderCreateManyStatusRefInputEnvelope = {
+  data: Prisma.OrderCreateManyStatusRefInput | Prisma.OrderCreateManyStatusRefInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutStatusRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutStatusRefInput, Prisma.OrderUncheckedUpdateWithoutStatusRefInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStatusRefInput, Prisma.OrderUncheckedCreateWithoutStatusRefInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutStatusRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutStatusRefInput, Prisma.OrderUncheckedUpdateWithoutStatusRefInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutStatusRefInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutStatusRefInput>
+}
+
+export type OrderScalarWhereInput = {
+  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  OR?: Prisma.OrderScalarWhereInput[]
+  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  id?: Prisma.IntFilter<"Order"> | number
+  customerId?: Prisma.IntFilter<"Order"> | number
+  status?: Prisma.StringFilter<"Order"> | string
+  shippingMode?: Prisma.StringFilter<"Order"> | string
+  shippingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippingCity?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentMode?: Prisma.StringFilter<"Order"> | string
+  billingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
+  billingCity?: Prisma.StringNullableFilter<"Order"> | string | null
+  billingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
+  billingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
+  comment?: Prisma.StringNullableFilter<"Order"> | string | null
+  foxpostOperatorId?: Prisma.StringNullableFilter<"Order"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  isCompany?: Prisma.BoolFilter<"Order"> | boolean
+  companyName?: Prisma.StringNullableFilter<"Order"> | string | null
+  taxId?: Prisma.StringNullableFilter<"Order"> | string | null
+  currency?: Prisma.StringFilter<"Order"> | string
+  vatRate?: Prisma.IntFilter<"Order"> | number
+  subtotal?: Prisma.IntNullableFilter<"Order"> | number | null
+  shippingFee?: Prisma.IntNullableFilter<"Order"> | number | null
+  billingFee?: Prisma.IntNullableFilter<"Order"> | number | null
+  totalPrice?: Prisma.IntNullableFilter<"Order"> | number | null
+  stripeSessionId?: Prisma.StringNullableFilter<"Order"> | string | null
+  invoiceNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  invoiceAttempts?: Prisma.IntFilter<"Order"> | number
+  invoiceError?: Prisma.StringNullableFilter<"Order"> | string | null
+  fulfilledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+}
+
+export type OrderCreateWithoutShippingModeRefInput = {
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  statusRef: Prisma.OrderStatusCreateNestedOneWithoutOrdersInput
+  paymentModeRef: Prisma.PaymentModeCreateNestedOneWithoutOrdersInput
+  OrderItems?: Prisma.OrderItemCreateNestedManyWithoutOrdersInput
+  Customers: Prisma.CustomerCreateNestedOneWithoutOrdersInput
+}
+
+export type OrderUncheckedCreateWithoutShippingModeRefInput = {
+  id?: number
+  customerId: number
+  status: string
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  paymentMode: string
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  OrderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrdersInput
+}
+
+export type OrderCreateOrConnectWithoutShippingModeRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutShippingModeRefInput, Prisma.OrderUncheckedCreateWithoutShippingModeRefInput>
+}
+
+export type OrderCreateManyShippingModeRefInputEnvelope = {
+  data: Prisma.OrderCreateManyShippingModeRefInput | Prisma.OrderCreateManyShippingModeRefInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutShippingModeRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutShippingModeRefInput, Prisma.OrderUncheckedUpdateWithoutShippingModeRefInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutShippingModeRefInput, Prisma.OrderUncheckedCreateWithoutShippingModeRefInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutShippingModeRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutShippingModeRefInput, Prisma.OrderUncheckedUpdateWithoutShippingModeRefInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutShippingModeRefInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutShippingModeRefInput>
+}
+
+export type OrderCreateWithoutPaymentModeRefInput = {
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  statusRef: Prisma.OrderStatusCreateNestedOneWithoutOrdersInput
+  shippingModeRef: Prisma.ShippingModeCreateNestedOneWithoutOrdersInput
+  OrderItems?: Prisma.OrderItemCreateNestedManyWithoutOrdersInput
+  Customers: Prisma.CustomerCreateNestedOneWithoutOrdersInput
+}
+
+export type OrderUncheckedCreateWithoutPaymentModeRefInput = {
+  id?: number
+  customerId: number
+  status: string
+  shippingMode: string
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  OrderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrdersInput
+}
+
+export type OrderCreateOrConnectWithoutPaymentModeRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentModeRefInput, Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput>
+}
+
+export type OrderCreateManyPaymentModeRefInputEnvelope = {
+  data: Prisma.OrderCreateManyPaymentModeRefInput | Prisma.OrderCreateManyPaymentModeRefInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutPaymentModeRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentModeRefInput, Prisma.OrderUncheckedUpdateWithoutPaymentModeRefInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentModeRefInput, Prisma.OrderUncheckedCreateWithoutPaymentModeRefInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutPaymentModeRefInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentModeRefInput, Prisma.OrderUncheckedUpdateWithoutPaymentModeRefInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutPaymentModeRefInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutPaymentModeRefInput>
+}
+
+export type OrderCreateWithoutCustomersInput = {
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  statusRef: Prisma.OrderStatusCreateNestedOneWithoutOrdersInput
+  shippingModeRef: Prisma.ShippingModeCreateNestedOneWithoutOrdersInput
+  paymentModeRef: Prisma.PaymentModeCreateNestedOneWithoutOrdersInput
   OrderItems?: Prisma.OrderItemCreateNestedManyWithoutOrdersInput
 }
 
 export type OrderUncheckedCreateWithoutCustomersInput = {
   id?: number
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+  status: string
+  shippingMode: string
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
+  paymentMode: string
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
   OrderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrdersInput
 }
 
@@ -725,60 +1597,71 @@ export type OrderUpdateManyWithWhereWithoutCustomersInput = {
   data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutCustomersInput>
 }
 
-export type OrderScalarWhereInput = {
-  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-  OR?: Prisma.OrderScalarWhereInput[]
-  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-  id?: Prisma.IntFilter<"Order"> | number
-  customerId?: Prisma.IntFilter<"Order"> | number
-  status?: Prisma.EnumStatusFilter<"Order"> | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFilter<"Order"> | $Enums.ShippingMode
-  shippingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
-  shippingCity?: Prisma.StringNullableFilter<"Order"> | string | null
-  shippingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
-  shippingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
-  paymentMode?: Prisma.EnumPaymentModeFilter<"Order"> | $Enums.PaymentMode
-  billingPostcode?: Prisma.StringNullableFilter<"Order"> | string | null
-  billingCity?: Prisma.StringNullableFilter<"Order"> | string | null
-  billingAddress?: Prisma.StringNullableFilter<"Order"> | string | null
-  billingSubaddress?: Prisma.StringNullableFilter<"Order"> | string | null
-  comment?: Prisma.StringNullableFilter<"Order"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
-}
-
 export type OrderCreateWithoutOrderItemsInput = {
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+  statusRef: Prisma.OrderStatusCreateNestedOneWithoutOrdersInput
+  shippingModeRef: Prisma.ShippingModeCreateNestedOneWithoutOrdersInput
+  paymentModeRef: Prisma.PaymentModeCreateNestedOneWithoutOrdersInput
   Customers: Prisma.CustomerCreateNestedOneWithoutOrdersInput
 }
 
 export type OrderUncheckedCreateWithoutOrderItemsInput = {
   id?: number
   customerId: number
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+  status: string
+  shippingMode: string
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
+  paymentMode: string
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
 }
 
 export type OrderCreateOrConnectWithoutOrderItemsInput = {
@@ -798,107 +1681,602 @@ export type OrderUpdateToOneWithWhereWithoutOrderItemsInput = {
 }
 
 export type OrderUpdateWithoutOrderItemsInput = {
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  statusRef?: Prisma.OrderStatusUpdateOneRequiredWithoutOrdersNestedInput
+  shippingModeRef?: Prisma.ShippingModeUpdateOneRequiredWithoutOrdersNestedInput
+  paymentModeRef?: Prisma.PaymentModeUpdateOneRequiredWithoutOrdersNestedInput
   Customers?: Prisma.CustomerUpdateOneRequiredWithoutOrdersNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   customerId?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type OrderCreateManyCustomersInput = {
+export type OrderCreateManyStatusRefInput = {
   id?: number
-  status: $Enums.Status
-  shippingMode: $Enums.ShippingMode
+  customerId: number
+  shippingMode: string
   shippingPostcode?: string | null
   shippingCity?: string | null
   shippingAddress?: string | null
   shippingSubaddress?: string | null
-  paymentMode: $Enums.PaymentMode
+  paymentMode: string
   billingPostcode?: string | null
   billingCity?: string | null
   billingAddress?: string | null
   billingSubaddress?: string | null
   comment?: string | null
+  foxpostOperatorId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
 }
 
-export type OrderUpdateWithoutCustomersInput = {
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
+export type OrderUpdateWithoutStatusRefInput = {
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shippingModeRef?: Prisma.ShippingModeUpdateOneRequiredWithoutOrdersNestedInput
+  paymentModeRef?: Prisma.PaymentModeUpdateOneRequiredWithoutOrdersNestedInput
+  OrderItems?: Prisma.OrderItemUpdateManyWithoutOrdersNestedInput
+  Customers?: Prisma.CustomerUpdateOneRequiredWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutStatusRefInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  customerId?: Prisma.IntFieldUpdateOperationsInput | number
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  OrderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutStatusRefInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  customerId?: Prisma.IntFieldUpdateOperationsInput | number
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type OrderCreateManyShippingModeRefInput = {
+  id?: number
+  customerId: number
+  status: string
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  paymentMode: string
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+}
+
+export type OrderUpdateWithoutShippingModeRefInput = {
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  statusRef?: Prisma.OrderStatusUpdateOneRequiredWithoutOrdersNestedInput
+  paymentModeRef?: Prisma.PaymentModeUpdateOneRequiredWithoutOrdersNestedInput
+  OrderItems?: Prisma.OrderItemUpdateManyWithoutOrdersNestedInput
+  Customers?: Prisma.CustomerUpdateOneRequiredWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutShippingModeRefInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  customerId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  OrderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutShippingModeRefInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  customerId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type OrderCreateManyPaymentModeRefInput = {
+  id?: number
+  customerId: number
+  status: string
+  shippingMode: string
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+}
+
+export type OrderUpdateWithoutPaymentModeRefInput = {
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  statusRef?: Prisma.OrderStatusUpdateOneRequiredWithoutOrdersNestedInput
+  shippingModeRef?: Prisma.ShippingModeUpdateOneRequiredWithoutOrdersNestedInput
+  OrderItems?: Prisma.OrderItemUpdateManyWithoutOrdersNestedInput
+  Customers?: Prisma.CustomerUpdateOneRequiredWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutPaymentModeRefInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  customerId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  OrderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutPaymentModeRefInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  customerId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type OrderCreateManyCustomersInput = {
+  id?: number
+  status: string
+  shippingMode: string
+  shippingPostcode?: string | null
+  shippingCity?: string | null
+  shippingAddress?: string | null
+  shippingSubaddress?: string | null
+  paymentMode: string
+  billingPostcode?: string | null
+  billingCity?: string | null
+  billingAddress?: string | null
+  billingSubaddress?: string | null
+  comment?: string | null
+  foxpostOperatorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isCompany?: boolean
+  companyName?: string | null
+  taxId?: string | null
+  currency?: string
+  vatRate?: number
+  subtotal?: number | null
+  shippingFee?: number | null
+  billingFee?: number | null
+  totalPrice?: number | null
+  stripeSessionId?: string | null
+  invoiceNumber?: string | null
+  invoiceAttempts?: number
+  invoiceError?: string | null
+  fulfilledAt?: Date | string | null
+}
+
+export type OrderUpdateWithoutCustomersInput = {
+  shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  statusRef?: Prisma.OrderStatusUpdateOneRequiredWithoutOrdersNestedInput
+  shippingModeRef?: Prisma.ShippingModeUpdateOneRequiredWithoutOrdersNestedInput
+  paymentModeRef?: Prisma.PaymentModeUpdateOneRequiredWithoutOrdersNestedInput
   OrderItems?: Prisma.OrderItemUpdateManyWithoutOrdersNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCustomersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OrderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutCustomersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  shippingMode?: Prisma.EnumShippingModeFieldUpdateOperationsInput | $Enums.ShippingMode
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMode?: Prisma.StringFieldUpdateOperationsInput | string
   shippingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  paymentMode?: Prisma.StringFieldUpdateOperationsInput | string
   billingPostcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingSubaddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foxpostOperatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isCompany?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  vatRate?: Prisma.IntFieldUpdateOperationsInput | number
+  subtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  shippingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  billingFee?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -947,7 +2325,26 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   billingAddress?: boolean
   billingSubaddress?: boolean
   comment?: boolean
+  foxpostOperatorId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  isCompany?: boolean
+  companyName?: boolean
+  taxId?: boolean
+  currency?: boolean
+  vatRate?: boolean
+  subtotal?: boolean
+  shippingFee?: boolean
+  billingFee?: boolean
+  totalPrice?: boolean
+  stripeSessionId?: boolean
+  invoiceNumber?: boolean
+  invoiceAttempts?: boolean
+  invoiceError?: boolean
+  fulfilledAt?: boolean
+  statusRef?: boolean | Prisma.OrderStatusDefaultArgs<ExtArgs>
+  shippingModeRef?: boolean | Prisma.ShippingModeDefaultArgs<ExtArgs>
+  paymentModeRef?: boolean | Prisma.PaymentModeDefaultArgs<ExtArgs>
   OrderItems?: boolean | Prisma.Order$OrderItemsArgs<ExtArgs>
   Customers?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
@@ -968,7 +2365,26 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   billingAddress?: boolean
   billingSubaddress?: boolean
   comment?: boolean
+  foxpostOperatorId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  isCompany?: boolean
+  companyName?: boolean
+  taxId?: boolean
+  currency?: boolean
+  vatRate?: boolean
+  subtotal?: boolean
+  shippingFee?: boolean
+  billingFee?: boolean
+  totalPrice?: boolean
+  stripeSessionId?: boolean
+  invoiceNumber?: boolean
+  invoiceAttempts?: boolean
+  invoiceError?: boolean
+  fulfilledAt?: boolean
+  statusRef?: boolean | Prisma.OrderStatusDefaultArgs<ExtArgs>
+  shippingModeRef?: boolean | Prisma.ShippingModeDefaultArgs<ExtArgs>
+  paymentModeRef?: boolean | Prisma.PaymentModeDefaultArgs<ExtArgs>
   Customers?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -987,7 +2403,26 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   billingAddress?: boolean
   billingSubaddress?: boolean
   comment?: boolean
+  foxpostOperatorId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  isCompany?: boolean
+  companyName?: boolean
+  taxId?: boolean
+  currency?: boolean
+  vatRate?: boolean
+  subtotal?: boolean
+  shippingFee?: boolean
+  billingFee?: boolean
+  totalPrice?: boolean
+  stripeSessionId?: boolean
+  invoiceNumber?: boolean
+  invoiceAttempts?: boolean
+  invoiceError?: boolean
+  fulfilledAt?: boolean
+  statusRef?: boolean | Prisma.OrderStatusDefaultArgs<ExtArgs>
+  shippingModeRef?: boolean | Prisma.ShippingModeDefaultArgs<ExtArgs>
+  paymentModeRef?: boolean | Prisma.PaymentModeDefaultArgs<ExtArgs>
   Customers?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1006,44 +2441,88 @@ export type OrderSelectScalar = {
   billingAddress?: boolean
   billingSubaddress?: boolean
   comment?: boolean
+  foxpostOperatorId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  isCompany?: boolean
+  companyName?: boolean
+  taxId?: boolean
+  currency?: boolean
+  vatRate?: boolean
+  subtotal?: boolean
+  shippingFee?: boolean
+  billingFee?: boolean
+  totalPrice?: boolean
+  stripeSessionId?: boolean
+  invoiceNumber?: boolean
+  invoiceAttempts?: boolean
+  invoiceError?: boolean
+  fulfilledAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "status" | "shippingMode" | "shippingPostcode" | "shippingCity" | "shippingAddress" | "shippingSubaddress" | "paymentMode" | "billingPostcode" | "billingCity" | "billingAddress" | "billingSubaddress" | "comment" | "createdAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "status" | "shippingMode" | "shippingPostcode" | "shippingCity" | "shippingAddress" | "shippingSubaddress" | "paymentMode" | "billingPostcode" | "billingCity" | "billingAddress" | "billingSubaddress" | "comment" | "foxpostOperatorId" | "createdAt" | "updatedAt" | "isCompany" | "companyName" | "taxId" | "currency" | "vatRate" | "subtotal" | "shippingFee" | "billingFee" | "totalPrice" | "stripeSessionId" | "invoiceNumber" | "invoiceAttempts" | "invoiceError" | "fulfilledAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statusRef?: boolean | Prisma.OrderStatusDefaultArgs<ExtArgs>
+  shippingModeRef?: boolean | Prisma.ShippingModeDefaultArgs<ExtArgs>
+  paymentModeRef?: boolean | Prisma.PaymentModeDefaultArgs<ExtArgs>
   OrderItems?: boolean | Prisma.Order$OrderItemsArgs<ExtArgs>
   Customers?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statusRef?: boolean | Prisma.OrderStatusDefaultArgs<ExtArgs>
+  shippingModeRef?: boolean | Prisma.ShippingModeDefaultArgs<ExtArgs>
+  paymentModeRef?: boolean | Prisma.PaymentModeDefaultArgs<ExtArgs>
   Customers?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }
 export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statusRef?: boolean | Prisma.OrderStatusDefaultArgs<ExtArgs>
+  shippingModeRef?: boolean | Prisma.ShippingModeDefaultArgs<ExtArgs>
+  paymentModeRef?: boolean | Prisma.PaymentModeDefaultArgs<ExtArgs>
   Customers?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }
 
 export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Order"
   objects: {
+    statusRef: Prisma.$OrderStatusPayload<ExtArgs>
+    shippingModeRef: Prisma.$ShippingModePayload<ExtArgs>
+    paymentModeRef: Prisma.$PaymentModePayload<ExtArgs>
     OrderItems: Prisma.$OrderItemPayload<ExtArgs>[]
     Customers: Prisma.$CustomerPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     customerId: number
-    status: $Enums.Status
-    shippingMode: $Enums.ShippingMode
+    status: string
+    shippingMode: string
     shippingPostcode: string | null
     shippingCity: string | null
     shippingAddress: string | null
     shippingSubaddress: string | null
-    paymentMode: $Enums.PaymentMode
+    paymentMode: string
     billingPostcode: string | null
     billingCity: string | null
     billingAddress: string | null
     billingSubaddress: string | null
     comment: string | null
+    foxpostOperatorId: string | null
     createdAt: Date
+    updatedAt: Date
+    isCompany: boolean
+    companyName: string | null
+    taxId: string | null
+    currency: string
+    vatRate: number
+    subtotal: number | null
+    shippingFee: number | null
+    billingFee: number | null
+    totalPrice: number | null
+    stripeSessionId: string | null
+    invoiceNumber: string | null
+    invoiceAttempts: number
+    invoiceError: string | null
+    fulfilledAt: Date | null
   }, ExtArgs["result"]["order"]>
   composites: {}
 }
@@ -1438,6 +2917,9 @@ readonly fields: OrderFieldRefs;
  */
 export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  statusRef<T extends Prisma.OrderStatusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderStatusDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderStatusClient<runtime.Types.Result.GetResult<Prisma.$OrderStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  shippingModeRef<T extends Prisma.ShippingModeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShippingModeDefaultArgs<ExtArgs>>): Prisma.Prisma__ShippingModeClient<runtime.Types.Result.GetResult<Prisma.$ShippingModePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  paymentModeRef<T extends Prisma.PaymentModeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentModeDefaultArgs<ExtArgs>>): Prisma.Prisma__PaymentModeClient<runtime.Types.Result.GetResult<Prisma.$PaymentModePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   OrderItems<T extends Prisma.Order$OrderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$OrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Customers<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1471,19 +2953,35 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface OrderFieldRefs {
   readonly id: Prisma.FieldRef<"Order", 'Int'>
   readonly customerId: Prisma.FieldRef<"Order", 'Int'>
-  readonly status: Prisma.FieldRef<"Order", 'Status'>
-  readonly shippingMode: Prisma.FieldRef<"Order", 'ShippingMode'>
+  readonly status: Prisma.FieldRef<"Order", 'String'>
+  readonly shippingMode: Prisma.FieldRef<"Order", 'String'>
   readonly shippingPostcode: Prisma.FieldRef<"Order", 'String'>
   readonly shippingCity: Prisma.FieldRef<"Order", 'String'>
   readonly shippingAddress: Prisma.FieldRef<"Order", 'String'>
   readonly shippingSubaddress: Prisma.FieldRef<"Order", 'String'>
-  readonly paymentMode: Prisma.FieldRef<"Order", 'PaymentMode'>
+  readonly paymentMode: Prisma.FieldRef<"Order", 'String'>
   readonly billingPostcode: Prisma.FieldRef<"Order", 'String'>
   readonly billingCity: Prisma.FieldRef<"Order", 'String'>
   readonly billingAddress: Prisma.FieldRef<"Order", 'String'>
   readonly billingSubaddress: Prisma.FieldRef<"Order", 'String'>
   readonly comment: Prisma.FieldRef<"Order", 'String'>
+  readonly foxpostOperatorId: Prisma.FieldRef<"Order", 'String'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly isCompany: Prisma.FieldRef<"Order", 'Boolean'>
+  readonly companyName: Prisma.FieldRef<"Order", 'String'>
+  readonly taxId: Prisma.FieldRef<"Order", 'String'>
+  readonly currency: Prisma.FieldRef<"Order", 'String'>
+  readonly vatRate: Prisma.FieldRef<"Order", 'Int'>
+  readonly subtotal: Prisma.FieldRef<"Order", 'Int'>
+  readonly shippingFee: Prisma.FieldRef<"Order", 'Int'>
+  readonly billingFee: Prisma.FieldRef<"Order", 'Int'>
+  readonly totalPrice: Prisma.FieldRef<"Order", 'Int'>
+  readonly stripeSessionId: Prisma.FieldRef<"Order", 'String'>
+  readonly invoiceNumber: Prisma.FieldRef<"Order", 'String'>
+  readonly invoiceAttempts: Prisma.FieldRef<"Order", 'Int'>
+  readonly invoiceError: Prisma.FieldRef<"Order", 'String'>
+  readonly fulfilledAt: Prisma.FieldRef<"Order", 'DateTime'>
 }
     
 

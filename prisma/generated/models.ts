@@ -8,6 +8,9 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/OrderStatus'
+export type * from './models/ShippingMode'
+export type * from './models/PaymentMode'
 export type * from './models/Customer'
 export type * from './models/Order'
 export type * from './models/OrderItem'

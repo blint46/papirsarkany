@@ -7,22 +7,19 @@ datasource db {
   provider  = "postgresql"
 }
 
-enum Status {
-  Pending
-  Canceled
-  Fullfilled
+model OrderStatus {
+  name   String   @id
+  orders Order[]
 }
 
-enum ShippingMode {
-  PersonalPickup @map("Személyes átvétel")
-  Post           @map("Postai szállítás")
-  Foxpost        @map("Foxpost automatába")
+model ShippingMode {
+  name   String   @id
+  orders Order[]
 }
 
-enum PaymentMode {
-  Cash     @map("Átvételkor készpénzel")
-  Card     @map("Átvételkor bankártyával")
-  Transfer @map("Előreutalással")
+model PaymentMode {
+  name   String   @id
+  orders Order[]
 }
 
 model Customer {
@@ -44,32 +41,64 @@ model Customer {
 }
 
 model Order {
-  id           Int          @id @default(autoincrement())
-  customerId   Int
-  status       Status
-  shippingMode ShippingMode
+  id                 Int          @id @default(autoincrement())
+  customerId         Int
+  status             String
+  statusRef          OrderStatus  @relation(fields: [status], references: [name])
+  shippingMode       String
+  shippingModeRef    ShippingMode @relation(fields: [shippingMode], references: [name])
   shippingPostcode   String?
   shippingCity       String?
   shippingAddress    String?
   shippingSubaddress String?
-  paymentMode  PaymentMode
+  paymentMode        String
+  paymentModeRef     PaymentMode  @relation(fields: [paymentMode], references: [name])
   billingPostcode    String?
   billingCity        String?
   billingAddress     String?
   billingSubaddress  String?
-  comment      String?
-  createdAt    DateTime     @default(now()) @db.Timestamp(6)
-  OrderItems   OrderItem[]
-  Customers    Customer     @relation(fields: [customerId], references: [id])
+  comment            String?
+  foxpostOperatorId  String?
+  createdAt          DateTime     @default(now()) @db.Timestamp(6)
+  updatedAt          DateTime     @updatedAt @db.Timestamp(6)
+
+  // buyer snapshot
+  isCompany          Boolean      @default(false)
+  companyName        String?
+  taxId              String?
+
+  // money snapshot (gross HUF forints)
+  currency           String       @default("HUF")
+  vatRate            Int          @default(27)
+  subtotal           Int?
+  shippingFee        Int?
+  billingFee         Int?
+  totalPrice         Int?
+
+  // payment, invoicing and fulfilment
+  stripeSessionId    String?      @unique
+  invoiceNumber      String?
+  invoiceAttempts    Int          @default(0)
+  invoiceError       String?
+  fulfilledAt        DateTime?    @db.Timestamp(6)
+
+  OrderItems         OrderItem[]
+  Customers          Customer     @relation(fields: [customerId], references: [id])
 
   @@index([customerId])
 }
+
 model OrderItem {
-  id        Int    @id @default(autoincrement())
-  orderId   Int
-  productId String
-  quantity  Int
-  orders    Order  @relation(fields: [orderId], references: [id])
+  id          Int    @id @default(autoincrement())
+  orderId     Int
+  productId   String
+  productName String
+  variant     String?
+  quantity    Int
+  unitPrice   Int
+  vatRate     Int    @default(27)
+  lineTotal   Int
+  orders      Order  @relation(fields: [orderId], references: [id])
 
   @@index([orderId])
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import type { PaymentMode, ShippingMode } from "prisma/generated/enums";
 import { type ChangeEvent, type FC, useId } from "react";
 import { useFormContext } from "react-hook-form";
+import type { PaymentMode, ShippingMode } from "~/lib/order-values";
 import type { BillingFee, BillingOptionValue } from "~/lib/types";
 import type { OrderForm } from "~/lib/validation-schemas";
 import { useCheckoutFormStore } from "~/store/use-checkout-form-store";
