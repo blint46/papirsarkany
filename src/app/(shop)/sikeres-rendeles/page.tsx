@@ -1,14 +1,10 @@
-import Heading from "~/components/heading";
+import { Suspense } from "react";
+import SuccessfulOrder from "~/components/successful-order";
 
-export default function SuccessfulOrder() {
+export default function SuccessfulOrderPage() {
   return (
-    <div className="grid items-center text-center">
-      <div>
-        <Heading as="h1" className="font-bold">
-          Sikeres rendelés!
-        </Heading>
-        <div className="">Hamarosan felveszem önnel a kapcsolatot.</div>
-      </div>
-    </div>
+    <Suspense fallback={null}>
+      <SuccessfulOrder />
+    </Suspense>
   );
 }
