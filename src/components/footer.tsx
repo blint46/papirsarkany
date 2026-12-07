@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 import type { FC } from "react";
 
@@ -13,6 +14,12 @@ const Footer: FC = () => {
         <div className="hidden md:block">|</div>
 
         <Link href="/impresszum">Impresszum</Link>
+
+        <div className="hidden md:block">|</div>
+
+        <Link href={"/adatkezelesi-tajekoztato" as Route}>
+          Adatkezelési tájékoztató
+        </Link>
 
         <div className="d-divider d-divider-neutral d-divider-horizontal hidden md:flex" />
 

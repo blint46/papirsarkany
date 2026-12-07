@@ -24,6 +24,16 @@ exports[`should match snapshot 1`] = `
         Impresszum
       </a>
       <div
+        class="hidden md:block"
+      >
+        |
+      </div>
+      <a
+        href="/adatkezelesi-tajekoztato"
+      >
+        Adatkezelési tájékoztató
+      </a>
+      <div
         class="d-divider d-divider-neutral d-divider-horizontal hidden md:flex"
       />
       <div
