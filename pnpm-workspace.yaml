@@ -8,3 +8,4 @@ minimumReleaseAgeExclude:
   - sanity-plugin-media@6.1.1
   - '@react-email/ui@6.11.8'
   - react-email@6.11.8
+  - '@types/react@19.3.4'

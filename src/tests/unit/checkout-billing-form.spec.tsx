@@ -78,3 +78,36 @@ test("should  rendered billing information inputs", () => {
 
   expect(screen.getAllByRole("textbox")).toHaveLength(4);
 });
+
+test("should expose billing address autocomplete tokens", () => {
+  const {
+    result: { current: methods },
+  } = renderHook(() =>
+    useForm<OrderForm>({
+      defaultValues: {
+        shippingOption: "PersonalPickup",
+      },
+    }),
+  );
+
+  render(
+    <FormProvider {...methods}>
+      <CheckoutBillingForm />
+    </FormProvider>,
+  );
+
+  expect(
+    screen.getByLabelText("Irányítószám").getAttribute("autocomplete"),
+  ).toBe("billing postal-code");
+  expect(screen.getByLabelText("Város").getAttribute("autocomplete")).toBe(
+    "billing address-level2",
+  );
+  expect(
+    screen.getByPlaceholderText("Utca, házszám").getAttribute("autocomplete"),
+  ).toBe("billing address-line1");
+  expect(
+    screen
+      .getByPlaceholderText("Emelet, ajtó, egyéb (opcionális)")
+      .getAttribute("autocomplete"),
+  ).toBe("billing address-line2");
+});
