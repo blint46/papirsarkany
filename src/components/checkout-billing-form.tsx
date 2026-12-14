@@ -149,6 +149,7 @@ const CheckoutBillingForm: FC = () => {
             <input
               id={`${fieldId}-billingPostcode`}
               type="text"
+              autoComplete="billing postal-code"
               className="d-input w-full"
               {...register("billingPostcode")}
             />
@@ -165,6 +166,7 @@ const CheckoutBillingForm: FC = () => {
             <input
               id={`${fieldId}-billingCity`}
               type="text"
+              autoComplete="billing address-level2"
               className="d-input w-full"
               {...register("billingCity")}
             />
@@ -181,6 +183,7 @@ const CheckoutBillingForm: FC = () => {
             <input
               id={`${fieldId}-billingAddress`}
               type="text"
+              autoComplete="billing address-line1"
               placeholder="Utca, házszám"
               className="d-input w-full"
               {...register("billingAddress")}
@@ -192,6 +195,7 @@ const CheckoutBillingForm: FC = () => {
             </label>
             <input
               type="text"
+              autoComplete="billing address-line2"
               placeholder="Emelet, ajtó, egyéb (opcionális)"
               className="d-input w-full"
               {...register("billingSubaddress")}
