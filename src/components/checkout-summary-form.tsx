@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FC, useId } from "react";
 import { useFormContext } from "react-hook-form";
+import {
+  paymentOptionValueMap,
+  shippingOptionValueMap,
+} from "~/lib/formatters";
 import type { OrderForm } from "~/lib/validation-schemas";
 import { useCheckoutFormStore } from "~/store/use-checkout-form-store";
 import Card from "./card";
@@ -50,7 +54,7 @@ const CheckoutSummaryForm: FC = () => {
             <Heading as="h4" className="font-bold underline">
               Szállítás
             </Heading>
-            <div>{formValues.shippingOption}</div>
+            <div>{shippingOptionValueMap[formValues.shippingOption]}</div>
             <div>
               {formValues.shippingPostcode} {formValues.shippingCity}
             </div>
@@ -64,7 +68,7 @@ const CheckoutSummaryForm: FC = () => {
             <Heading as="h4" className="font-bold underline">
               Fizetés
             </Heading>
-            <div>{formValues.paymentOption}</div>
+            <div>{paymentOptionValueMap[formValues.paymentOption]}</div>
             <div>
               {formValues.billingPostcode} {formValues.billingCity}
             </div>
