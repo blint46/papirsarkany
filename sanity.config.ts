@@ -23,9 +23,6 @@ export default defineConfig({
   basePath: "/admin",
   projectId,
   dataset,
-  scheduledPublishing: {
-    enabled: false,
-  },
   schema,
   plugins: [
     structureTool({
